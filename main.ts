@@ -1,6 +1,6 @@
-// Lentera Senja: a twilight hedge-maze game where a lantern keeper navigates dusk corridors
-// to reach the glowing Moon Gate, featuring procedurally generated mazes, firefly collection,
-// minimap exploration, WebAudio soundscapes, and deterministic shot capture.
+// Lentera Senja - Twilight Maze Game Build Script
+// This build script prepares the release bundle by copying game assets and screenshots 
+// into the output directory and generating the mandatory dossier.json metadata file.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:

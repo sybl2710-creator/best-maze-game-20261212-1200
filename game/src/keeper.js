@@ -1,9 +1,11 @@
+import { CONFIG } from './config.js';
+
 export class Keeper {
   constructor(startX, startY) {
     this.x = startX;
     this.y = startY;
     this.radius = 14;
-    this.stamina = 100;
+    this.stamina = CONFIG.dashStaminaMax;
     this.steps = 0;
     this.stepDistAccum = 0;
     this.route = []; // array of {x, y} waypoints for click-to-move
@@ -14,7 +16,7 @@ export class Keeper {
   reset(x, y) {
     this.x = x;
     this.y = y;
-    this.stamina = 100;
+    this.stamina = CONFIG.dashStaminaMax;
     this.steps = 0;
     this.stepDistAccum = 0;
     this.route = [];
@@ -23,12 +25,12 @@ export class Keeper {
   }
 
   update(dt, input, maze, cellWidth, cellHeight, startX, startY, isDashing) {
-    let speed = 180;
+    let speed = CONFIG.keeperSpeed;
     if (isDashing && this.stamina > 10) {
-      speed *= 2.2;
-      this.stamina = Math.max(0, this.stamina - 50 * dt);
+      speed *= CONFIG.dashMultiplier;
+      this.stamina = Math.max(0, this.stamina - CONFIG.dashDrainRate * dt);
     } else {
-      this.stamina = Math.min(100, this.stamina + 35 * dt);
+      this.stamina = Math.min(CONFIG.dashStaminaMax, this.stamina + CONFIG.dashRegenRate * dt);
     }
 
     let vx = 0;
