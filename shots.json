@@ -1,0 +1,24 @@
+{
+  "shots": [
+    {
+      "filename": "1-start.jpg",
+      "url": "index.html?shot=start&seed=7",
+      "description": "Title screen over a fresh dusk maze"
+    },
+    {
+      "filename": "2-play.jpg",
+      "url": "index.html?shot=play&seed=7",
+      "description": "Mid-run playing state with explored trail and minimap"
+    },
+    {
+      "filename": "3-explore.jpg",
+      "url": "index.html?shot=explore&seed=7",
+      "description": "Near the Moon Gate with filled minimap and compass"
+    },
+    {
+      "filename": "4-win.jpg",
+      "url": "index.html?shot=win&seed=7",
+      "description": "Win screen with 3 stars and completion stats"
+    }
+  ]
+}
